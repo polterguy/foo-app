@@ -1,0 +1,14 @@
+/*
+ * Deletes a single task from the todo database.
+ */
+.arguments
+   id:long
+auth.ticket.verify:guest
+data.connect:todo
+   data.delete
+      table:tasks
+      where
+         and
+            id.eq:x:@.arguments/*/id
+   return
+      result:success

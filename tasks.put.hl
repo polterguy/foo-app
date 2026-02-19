@@ -1,0 +1,27 @@
+/*
+ * HTTP endpoint updating a single item in todo database and its tasks table.
+ * The endpoint can only be invoked by 'guest' users and returns how many rows were affected.
+ */
+.arguments
+   id:long
+   title:string
+   description:string
+   is_done:int
+   created_at:date
+   due_at:date
+auth.ticket.verify:guest
+data.connect:todo
+   add:x:@data.connect/*/data.update/*/values
+      get-nodes:x:@.arguments/*/title
+      get-nodes:x:@.arguments/*/description
+      get-nodes:x:@.arguments/*/is_done
+      get-nodes:x:@.arguments/*/created_at
+      get-nodes:x:@.arguments/*/due_at
+   data.update
+      table:tasks
+      values
+      where
+         and
+            id.eq:x:@.arguments/*/id
+   yield
+      affected:x:@data.update

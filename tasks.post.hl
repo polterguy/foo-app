@@ -1,0 +1,20 @@
+/*
+ * HTTP endpoint for inserting a new task into the todo.tasks table.
+ * Only accessible by guest users.
+ * Returns the ID of the newly created task.
+ */
+.arguments
+   title:string
+   description:string
+   is_done:bool
+   created_at:date
+   due_at:date
+auth.ticket.verify:guest
+data.connect:todo
+   add:x:@data.connect/*/data.create/*/values
+      get-nodes:x:@.arguments/*
+   data.create
+      table:tasks
+      values
+   yield
+      id:x:@data.create

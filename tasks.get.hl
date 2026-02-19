@@ -1,0 +1,34 @@
+/*
+ * HTTP endpoint returning items from todo database and its tasks table.
+ * The endpoint can be optionally paged and sorted, only be invoked by 'guest' users, and returns a list of rows from the database.
+ *
+ * The endpoint accepts the following arguments
+ * - limit
+ * - offset
+ * - order
+ * - direction
+ * - title
+ * - is_done
+ */
+.arguments
+   limit:long
+   offset:long
+   order:string
+   direction:string
+   title.eq:string
+   is_done.eq:int
+auth.ticket.verify:guest
+data.connect:todo
+   add:x:./*/data.read
+      get-nodes:x:@.arguments/*/limit
+      get-nodes:x:@.arguments/*/offset
+      get-nodes:x:@.arguments/*/order
+      get-nodes:x:@.arguments/*/direction
+   add:x:./*/data.read/*/where/*/and
+      get-nodes:x:@.arguments/*/title.eq
+      get-nodes:x:@.arguments/*/is_done.eq
+   data.read
+      table:tasks
+      where
+         and
+   return-nodes:x:@data.read/*
